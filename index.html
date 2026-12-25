@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>文本助手</title>
+  <link rel="stylesheet" href="./tool.css">
+</head>
+<body>
+<main>
+  <header class="toolbar">
+    <nav aria-label="文本助手">
+      <button id="editor-nav" aria-pressed="true">编辑</button>
+      <button id="settings-nav" aria-pressed="false">设置</button>
+    </nav>
+    <div class="controls">
+      <div id="editor-tools" class="controls">
+        <button id="sample">示例</button>
+        <button id="clear">清空</button>
+      </div>
+      <button id="theme" aria-label="深色主题" aria-pressed="false" title="切换主题">◐</button>
+    </div>
+  </header>
+  <section id="editor-page" class="page">
+    <section class="actions" aria-label="快速转换">
+      <div class="action-group"><button data-switch="space" title="切换空格转换方向" aria-label="切换空格转换方向">⇄</button><button data-transform="space">空格 → 下划线</button></div>
+      <div class="action-group"><button data-switch="slash" title="切换斜杠转换方向" aria-label="切换斜杠转换方向">⇄</button><button data-transform="slash">反斜杠 → 斜杠</button></div>
+      <div class="action-group"><button data-switch="path" title="切换路径转换方向" aria-label="切换路径转换方向">⇄</button><button data-transform="path">Windows → Linux</button></div>
+      <select id="text-action" aria-label="更多文本操作">
+        <option value="">更多文本操作</option>
+        <option value="trim-lines">去除每行首尾空白</option>
+        <option value="remove-empty">删除空白行</option>
+        <option value="deduplicate">删除重复行</option>
+        <option value="uppercase">转大写</option>
+        <option value="lowercase">转小写</option>
+      </select>
+      <button id="run-action" disabled>执行</button>
+    </section>
+    <section class="workspace" aria-label="文本工作区">
+      <div class="editor-card">
+        <div class="card-header"><label for="source">原始文本</label><span class="muted" id="source-count"></span></div>
+        <textarea id="source" spellcheck="false" placeholder="输入或粘贴文本…"></textarea>
+      </div>
+      <div class="editor-card">
+        <div class="card-header"><label for="result">转换结果</label><span class="muted" id="result-count"></span></div>
+        <textarea id="result" spellcheck="false" placeholder="转换结果会显示在这里…"></textarea>
+        <div class="card-footer"><button id="use-result" disabled>用作输入</button><button id="copy-result" disabled>复制结果</button></div>
+      </div>
+    </section>
+    <section class="panel" aria-label="正则处理">
+      <strong>正则处理</strong>
+      <div class="regex-row">
+        <label>查找<input id="pattern" placeholder="例如 \s+"></label>
+        <label>替换为<input id="replacement" placeholder="可留空"></label>
+        <label class="flags">标志<input id="flags" value="g" maxlength="8" title="g 全部，i 忽略大小写，m 多行"></label>
+        <button id="regex-find">查找匹配</button>
+        <button id="regex-replace" class="primary">执行替换</button>
+      </div>
+    </section>
+  </section>
+  <section id="settings-page" class="page settings-page" hidden>
+    <section class="panel settings-panel">
+      <h2>剪贴板</h2>
+      <label class="setting"><span><strong>操作前读取剪贴板</strong><small>将剪贴板文本填入原始文本框。</small></span><input id="auto-read" type="checkbox" disabled></label>
+      <label class="setting"><span><strong>操作后复制结果</strong><small>将转换或匹配结果写入系统剪贴板。</small></span><input id="auto-write" type="checkbox" disabled></label>
+      <div class="controls settings-footer"><button id="save-settings" class="primary" disabled>保存设置</button></div>
+    </section>
+  </section>
+  <footer id="status" role="status"></footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

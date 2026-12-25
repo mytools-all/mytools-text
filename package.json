@@ -1,0 +1,25 @@
+{
+  "name": "@mytools-all/mytools-text",
+  "version": "0.1.0",
+  "description": "文本转换与正则替换工具",
+  "type": "module",
+  "main": "index.html",
+  "license": "MIT",
+  "author": "MyTools",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mytools-all/mytools-text.git"
+  },
+  "homepage": "https://github.com/mytools-all/mytools-text#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": ["plugin.json", "index.html", "app.mjs", "logic.mjs", "tool.css", "LICENSE", "README.md"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "mytools": ">=0.2.0 <0.3.0"
+  }
+}

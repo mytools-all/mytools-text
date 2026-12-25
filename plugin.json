@@ -1,0 +1,20 @@
+{
+  "name": "mytools-text",
+  "pluginName": "文本助手",
+  "description": "常用文本转换、Windows/Linux 路径转换和正则替换。",
+  "version": "0.1.0",
+  "author": "MyTools",
+  "main": "index.html",
+  "apiVersion": 1,
+  "capabilities": ["clipboard.read", "clipboard.write", "storage.get", "storage.set"],
+  "features": [
+    {
+      "code": "editor",
+      "explain": "打开文本助手",
+      "cmds": ["文本助手", "文本转换", "路径转换", "正则替换"]
+    }
+  ],
+  "engines": {
+    "mytools": ">=0.2.0 <0.3.0"
+  }
+}

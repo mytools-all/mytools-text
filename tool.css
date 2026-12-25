@@ -1,0 +1,77 @@
+:root {
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #f6f7f9;
+  --fg: #303846;
+  --muted: #626e80;
+  --border: #e0e5ed;
+  --accent: #216bbd;
+  --soft: #eaf3fe;
+  --danger: #bf3445;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+main { height: 100vh; display: flex; flex-direction: column; }
+.toolbar, .controls, nav, .actions, .action-group, .card-header, .card-footer {
+  display: flex; align-items: center; gap: 6px;
+}
+.toolbar { justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+button, select, input, textarea { font: inherit; color: inherit; }
+button, select, input:not([type="checkbox"]) {
+  padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg);
+}
+button, select { cursor: pointer; }
+button:hover:not(:disabled), button[aria-pressed="true"] {
+  color: var(--accent); background: var(--soft); border-color: var(--accent);
+}
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.primary, .primary:hover:not(:disabled) { background: #216bbd; color: white; border-color: #216bbd; }
+.page { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px 12px; }
+.actions { flex-wrap: wrap; }
+.action-group { gap: 2px; background: var(--surface); padding: 3px; border-radius: 8px; }
+.action-group button:first-child { color: var(--accent); }
+.workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1; min-height: 180px; }
+.editor-card, .panel { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.editor-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.card-header { justify-content: space-between; padding: 7px 10px; font-weight: 600; }
+.card-footer { justify-content: flex-end; padding: 5px 8px; border-top: 1px solid var(--border); }
+textarea { flex: 1; width: 100%; min-height: 0; resize: none; border: 0; border-top: 1px solid var(--border); background: var(--bg); padding: 10px; font-family: Consolas, "Microsoft YaHei", monospace; }
+.panel { padding: 9px 10px; }
+.regex-row { display: flex; align-items: end; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.regex-row label { display: grid; gap: 3px; flex: 1 1 110px; font-size: 12px; color: var(--muted); }
+.regex-row label.flags { flex: 0 1 70px; }
+.regex-row input { width: 100%; min-width: 0; }
+.settings-page { padding: 12px clamp(12px, 3vw, 32px); }
+.settings-panel {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  padding: 12px clamp(12px, 2vw, 20px);
+}
+.settings-panel h2 { margin: 0; font-size: 16px; }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.setting small { display: block; color: var(--muted); }
+.setting input { width: 18px; height: 18px; accent-color: var(--accent); }
+.settings-footer { justify-content: end; padding-top: 10px; }
+.muted, #status { color: var(--muted); font-size: 12px; font-weight: 400; }
+#status { padding: 4px 12px; border-top: 1px solid var(--border); }
+#status:empty { display: none; }
+#status[data-error="true"] { color: var(--danger); }
+@media (max-width: 480px) {
+  .workspace { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(140px, 1fr)); min-height: 290px; }
+}
+html[data-theme="dark"] {
+  color-scheme: dark; --bg: #1b1e24; --surface: #252b35; --fg: #dce1eb;
+  --muted: #a6b1c2; --border: #363d49; --accent: #8abaff; --soft: #263a54; --danger: #ff9ca6;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark; --bg: #1b1e24; --surface: #252b35; --fg: #dce1eb;
+    --muted: #a6b1c2; --border: #363d49; --accent: #8abaff; --soft: #263a54; --danger: #ff9ca6;
+  }
+}
+
+#theme { min-width: 34px; font-size: 16px; line-height: 1.3; }
